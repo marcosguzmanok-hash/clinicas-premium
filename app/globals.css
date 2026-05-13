@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #C5A059;
+  --gold-light: #D4B478;
+  --gold-dark: #A8853A;
+  --petrol: #1A2E35;
+  --petrol-light: #243D47;
+  --petrol-dark: #0F1D22;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts */
+  --font-serif: var(--font-playfair);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Brand Colors */
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-muted: color-mix(in srgb, var(--gold) 12%, transparent);
+  --color-petrol: var(--petrol);
+  --color-petrol-light: var(--petrol-light);
+  --color-petrol-dark: var(--petrol-dark);
+  --color-petrol-muted: color-mix(in srgb, var(--petrol) 6%, transparent);
+
+  /* Shadows */
+  --shadow-luxury: 0 4px 24px rgba(26,46,53,0.08), 0 1px 4px rgba(26,46,53,0.04);
+  --shadow-luxury-hover: 0 8px 40px rgba(26,46,53,0.14), 0 2px 8px rgba(26,46,53,0.06);
+  --shadow-gold: 0 0 40px color-mix(in srgb, var(--gold) 25%, transparent);
+  --shadow-glass: 0 8px 32px rgba(26,46,53,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+
+  /* Animations */
+  --animate-shimmer: shimmer 2.5s ease-in-out infinite;
+  --animate-fade-up: fadeUp 0.6s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAFAF9;
+  color: #0F172A;
+}
+
+/* ─── Custom Utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  .text-display-xl {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .text-display-lg {
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .text-display-md {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .text-heading {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .text-caption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+  }
+
+  .bg-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--gold) 40%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% auto;
+    animation: var(--animate-shimmer);
+  }
+
+  .glass-nav {
+    background: rgba(250, 250, 249, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+    box-shadow: 0 1px 20px rgba(26, 46, 53, 0.06);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .luxury-card {
+    box-shadow: var(--shadow-luxury);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .luxury-card:hover {
+    box-shadow: var(--shadow-luxury-hover);
+    transform: translateY(-2px);
+  }
+
+  .gold-divider {
+    width: 3rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 999px;
+  }
+
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+  }
 }
